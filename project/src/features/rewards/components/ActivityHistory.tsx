@@ -41,7 +41,7 @@ export function ActivityHistory({ activities }: ActivityHistoryProps) {
               <td className="px-6 py-4">
                 <span
                   className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wide ${
-                    activity.status === 'awarded' || activity.status === 'completed'
+                    activity.status === 'awarded'
                       ? 'bg-green-100 text-green-700'
                       : 'bg-[#E4ECFF] text-[#1F398F]'
                   }`}
