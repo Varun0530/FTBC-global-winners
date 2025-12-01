@@ -187,8 +187,8 @@ export default function ProfilePage() {
         }
 
         .logo-image {
-          width: 60px;
-          height: 60px;
+          width: 72px;
+          height: 72px;
           object-fit: contain;
           flex-shrink: 0;
         }
@@ -203,7 +203,7 @@ export default function ProfilePage() {
           background: transparent;
           border: 1px solid rgba(32, 86, 174, 0.3);
           border-radius: 6px;
-          color: rgba(26, 26, 26, 0.7);
+          color: #1a1a1a;
           font-weight: 500;
           font-size: 0.875rem;
           cursor: pointer;
@@ -211,14 +211,27 @@ export default function ProfilePage() {
           font-family: inherit;
         }
 
-        .nav-btn:hover {
-          color: #2056AE;
+        .nav-btn.active {
+          color: #FFFFFF;
           border-color: #2056AE;
+          background: #2056AE;
+        }
+
+        .nav-btn:hover {
+          color: #FFFFFF;
+          border-color: #2056AE;
+          background: #2056AE;
         }
 
         .nav-btn:focus {
           outline: 2px solid #2056AE;
           outline-offset: 2px;
+        }
+
+        .nav-btn:active {
+          color: #FFFFFF;
+          border-color: #2056AE;
+          background: #2056AE;
         }
 
         /* Centered content wrapper */
@@ -523,12 +536,12 @@ export default function ProfilePage() {
         <div className="content-wrapper">
           <header className="header">
             <div className="brand-section">
-              <img src={tetrapakLogo} alt="Tetra Pak" className="logo-image" style={{ height: '48px', width: 'auto' }} />
+              <img src={tetrapakLogo} alt="Tetra Pak" className="logo-image" style={{ height: '56px', width: 'auto' }} />
             </div>
             <nav className="nav-buttons">
-              <button className="nav-btn" onClick={() => navigate('/')}>Dashboard</button>
-              <button className="nav-btn" onClick={() => navigate('/')}>Champions</button>
-              <button className="nav-btn" onClick={() => navigate('/')}>Resources</button>
+              <button className="nav-btn" aria-label="Navigate to Rewards" onClick={() => navigate('/rewards')}>Rewards</button>
+              <button className="nav-btn" aria-label="Navigate to Champions" onClick={() => navigate('/')}>Champions</button>
+              <button className="nav-btn" aria-label="Navigate to Resources" onClick={() => navigate('/resources')}>Resources</button>
             </nav>
           </header>
 
@@ -556,7 +569,14 @@ export default function ProfilePage() {
                   </button>
                   <button 
                     className="action-btn"
-                    onClick={() => handleButtonClick('Book a 10-min sync')}
+                    onClick={() => {
+                      if (participantData.name === "Shaurya") {
+                        // Open Teams chat for Shaurya - user can start video call from chat
+                        window.open("https://teams.microsoft.com/l/chat/19:uni01_djjzl7d4gfyxcuw5kpwige4xg45memujcrsiq4wy4r6cly43dzpa@thread.v2/conversations?context=%7B%22contextType%22%3A%22chat%22%7D", "_blank");
+                      } else {
+                        handleButtonClick('Book a 10-min sync');
+                      }
+                    }}
                     aria-label="Book a 10-min sync"
                   >
                     Book a 10-min sync

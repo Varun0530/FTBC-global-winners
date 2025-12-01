@@ -83,8 +83,8 @@ export default function DashboardPage() {
         }
 
         .logo-image {
-          width: 60px;
-          height: 60px;
+          width: 96px;
+          height: 96px;
           object-fit: contain;
           flex-shrink: 0;
         }
@@ -99,7 +99,7 @@ export default function DashboardPage() {
           background: transparent;
           border: 1px solid rgba(32, 86, 174, 0.3);
           border-radius: 6px;
-          color: rgba(26, 26, 26, 0.7);
+          color: #1a1a1a;
           font-weight: 500;
           font-size: 0.875rem;
           cursor: pointer;
@@ -108,19 +108,26 @@ export default function DashboardPage() {
         }
 
         .nav-btn.active {
-          color: var(--accent);
+          color: #FFFFFF;
           border-color: var(--accent);
-          background: rgba(32, 86, 174, 0.1);
+          background: var(--accent);
         }
 
         .nav-btn:hover {
-          color: var(--accent);
+          color: #FFFFFF;
           border-color: var(--accent);
+          background: var(--accent);
         }
 
         .nav-btn:focus {
           outline: 2px solid var(--accent);
           outline-offset: 2px;
+        }
+
+        .nav-btn:active {
+          color: #FFFFFF;
+          border-color: var(--accent);
+          background: var(--accent);
         }
 
         /* Welcome section */
@@ -129,14 +136,15 @@ export default function DashboardPage() {
         }
 
         .welcome-title {
-          font-size: 2rem;
-          font-weight: 700;
+          font-size: 2.5rem;
+          font-weight: 800;
           color: var(--accent);
-          margin-bottom: 0.5rem;
+          margin-bottom: 0.75rem;
         }
 
         .welcome-subtitle {
-          font-size: 1rem;
+          font-size: 1.25rem;
+          font-weight: 700;
           color: #D35B36;
         }
 
@@ -161,8 +169,8 @@ export default function DashboardPage() {
         }
 
         .section-title {
-          font-size: 1.125rem;
-          font-weight: 600;
+          font-size: 1.5rem;
+          font-weight: 700;
           color: var(--accent);
           margin-bottom: 1.25rem;
         }
@@ -183,15 +191,15 @@ export default function DashboardPage() {
         }
 
         .announcement-title {
-          font-size: 0.9375rem;
-          font-weight: 600;
+          font-size: 1.125rem;
+          font-weight: 700;
           color: #1a1a1a;
           margin-bottom: 0.5rem;
         }
 
         .announcement-meta {
-          font-size: 0.875rem;
-          color: rgba(26, 26, 26, 0.6);
+          font-size: 1rem;
+          color: rgba(26, 26, 26, 0.85);
           display: flex;
           align-items: center;
           gap: 0.5rem;
@@ -224,15 +232,15 @@ export default function DashboardPage() {
         }
 
         .event-title {
-          font-size: 0.9375rem;
-          font-weight: 600;
+          font-size: 1.125rem;
+          font-weight: 700;
           color: #1a1a1a;
           margin-bottom: 0.5rem;
         }
 
         .event-meta {
-          font-size: 0.875rem;
-          color: rgba(26, 26, 26, 0.6);
+          font-size: 1rem;
+          color: rgba(26, 26, 26, 0.85);
         }
 
         /* Quick Links section */
@@ -344,10 +352,10 @@ export default function DashboardPage() {
           {/* Top bar */}
           <header className="topbar">
             <div className="brand-section">
-              <img src={tetrapakLogo} alt="Tetra Pak" className="logo-image" style={{ height: '48px', width: 'auto' }} />
+              <img src={tetrapakLogo} alt="Tetra Pak" className="logo-image" style={{ height: '72px', width: 'auto' }} />
             </div>
             <nav className="nav-buttons">
-              <button className="nav-btn active" aria-label="Navigate to Dashboard" onClick={() => handleNavigate('/dashboard')}>Dashboard</button>
+              <button className="nav-btn" aria-label="Navigate to Rewards" onClick={() => handleNavigate('/rewards')}>Rewards</button>
               <button className="nav-btn" aria-label="Navigate to Champions" onClick={() => handleNavigate('/')}>Champions</button>
               <button className="nav-btn" aria-label="Navigate to Resources" onClick={() => handleNavigate('/resources')}>Resources</button>
             </nav>

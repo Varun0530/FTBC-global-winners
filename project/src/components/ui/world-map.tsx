@@ -15,7 +15,7 @@ interface MapProps {
 
 function WorldMap({
   dots = [],
-  lineColor = "#69CFF6",
+  lineColor = "#2056AE",
   onDotClick,
 }: MapProps) {
   const svgRef = useRef<SVGSVGElement>(null);

@@ -56,7 +56,7 @@ export default function AmericaLeaderboardPage() {
 
         body {
           font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-          background: #1a1a1a;
+          background: #FFFFFF;
           color: #1a1a1a;
           min-height: 100vh;
         }
@@ -64,10 +64,10 @@ export default function AmericaLeaderboardPage() {
         /* Main container with radial highlights */
         .leaderboard-container {
           min-height: 100vh;
-          background: #1a1a1a;
+          background: #FFFFFF;
           background-image: 
-            radial-gradient(circle at 20% 30%, rgba(32, 86, 174, 0.03) 0%, transparent 50%),
-            radial-gradient(circle at 80% 70%, rgba(32, 86, 174, 0.03) 0%, transparent 50%);
+            radial-gradient(circle at 20% 30%, rgba(105, 207, 246, 0.12) 0%, transparent 45%),
+            radial-gradient(circle at 80% 70%, rgba(211, 91, 54, 0.12) 0%, transparent 45%);
           padding: 2rem 1rem;
         }
 
@@ -79,12 +79,12 @@ export default function AmericaLeaderboardPage() {
 
         /* Main card styling */
         .leaderboard-card {
-          background: rgba(255, 255, 255, 0.95);
-          border: 1px solid rgba(32, 86, 174, 0.15);
+          background: rgba(255, 255, 255, 0.97);
+          border: 1px solid rgba(105, 207, 246, 0.6);
           border-radius: 14px;
           box-shadow: 
             0 8px 32px rgba(0, 0, 0, 0.4),
-            0 0 0 1px rgba(32, 86, 174, 0.1) inset,
+            0 0 0 1px rgba(105, 207, 246, 0.2) inset,
             0 2px 8px rgba(32, 86, 174, 0.05);
           padding: 2.5rem;
           margin-top: 2rem;
@@ -127,7 +127,7 @@ export default function AmericaLeaderboardPage() {
         }
 
         .leaderboard-table tbody tr:hover {
-          background: rgba(32, 86, 174, 0.05);
+          background: rgba(105, 207, 246, 0.08);
         }
 
         .leaderboard-table tbody tr:last-child {
@@ -161,15 +161,16 @@ export default function AmericaLeaderboardPage() {
         .avatar {
           width: 40px;
           height: 40px;
-          border-radius: 8px;
+          border-radius: 999px;
           background: #2056AE;
           display: flex;
           align-items: center;
           justify-content: center;
           font-weight: 700;
           font-size: 0.875rem;
-          color: #1a1a1a;
+          color: #FFFFFF;
           flex-shrink: 0;
+          box-shadow: 0 4px 12px rgba(32, 86, 174, 0.35);
         }
 
         .participant-info {
@@ -181,18 +182,18 @@ export default function AmericaLeaderboardPage() {
         .participant-name {
           font-weight: 600;
           font-size: 0.9375rem;
-          color: #1a1a1a;
+          color: #000000;
         }
 
         .participant-location {
-          font-size: 0.8125rem;
-          color: rgba(26, 26, 26, 0.6);
+          display: none;
         }
 
         /* Location column */
         .location-cell {
-          color: rgba(26, 26, 26, 0.9);
+          color: #000000;
           font-size: 0.9375rem;
+          font-weight: 500;
         }
 
         /* Adoption rate column */
@@ -216,24 +217,25 @@ export default function AmericaLeaderboardPage() {
         .progress-bar-container {
           flex: 1;
           height: 8px;
-          background: rgba(26, 26, 26, 0.1);
-          border-radius: 4px;
+          background: rgba(32, 86, 174, 0.15);
+          border-radius: 999px;
           overflow: hidden;
           max-width: 200px;
         }
 
         .progress-bar-fill {
           height: 100%;
-          background: #2056AE;
-          border-radius: 4px;
+          background: linear-gradient(90deg, #2056AE, #69CFF6);
+          border-radius: 999px;
           transition: width 0.3s ease;
-          box-shadow: 0 0 8px rgba(32, 86, 174, 0.4);
+          box-shadow: 0 0 12px rgba(105, 207, 246, 0.35);
         }
 
         /* Business unit column */
         .business-unit-cell {
-          color: rgba(26, 26, 26, 0.7);
+          color: #000000;
           font-size: 0.9375rem;
+          font-weight: 600;
         }
 
         /* View button column */
@@ -245,7 +247,7 @@ export default function AmericaLeaderboardPage() {
           padding: 0.5rem 1.25rem;
           background: transparent;
           border: 1px solid #2056AE;
-          border-radius: 6px;
+          border-radius: 999px;
           color: #2056AE;
           font-weight: 600;
           font-size: 0.875rem;
@@ -255,12 +257,13 @@ export default function AmericaLeaderboardPage() {
         }
 
         .view-profile-btn:hover {
-          background: rgba(32, 86, 174, 0.1);
-          box-shadow: 0 0 12px rgba(32, 86, 174, 0.3);
+          background: #2056AE;
+          color: #FFFFFF;
+          box-shadow: 0 8px 20px rgba(32, 86, 174, 0.35);
         }
 
         .view-profile-btn:focus {
-          outline: 2px solid #2056AE;
+          outline: 2px solid #69CFF6;
           outline-offset: 2px;
         }
 

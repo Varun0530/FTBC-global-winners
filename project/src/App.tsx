@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import './App.css';
 import WorldMapDemo from './components/world-map-demo';
 import ChangeResourcesHub from './components/resources-page';
+import { ProtectedRoute } from './components/protected-route';
 
 // Code splitting - lazy load route components for better performance
 const DashboardPage = lazy(() => import('./components/dashboard-page'));
@@ -12,6 +13,7 @@ const AmericaLeaderboardPage = lazy(() => import('./components/america-leaderboa
 const EMEALeaderboardPage = lazy(() => import('./components/emea-leaderboard-page'));
 const GreaterChinaLeaderboardPage = lazy(() => import('./components/greater-china-leaderboard-page'));
 const ProfilePage = lazy(() => import('./components/profile-page'));
+const RewardsPage = lazy(() => import('./components/rewards-page'));
 
 // Simple loading fallback
 const LoadingFallback = () => (
@@ -36,14 +38,71 @@ function App() {
             <WorldMapDemo />
           </div>
         } />
-        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route
+          path="/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardPage />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/get-started" element={<GetStartedPage />} />
-        <Route path="/leaderboard" element={<LeaderboardPage />} />
-        <Route path="/america-leaderboard" element={<AmericaLeaderboardPage />} />
-        <Route path="/emea-leaderboard" element={<EMEALeaderboardPage />} />
-        <Route path="/greater-china-leaderboard" element={<GreaterChinaLeaderboardPage />} />
-        <Route path="/profile/:name" element={<ProfilePage />} />
-        <Route path="/resources" element={<ChangeResourcesHub />} />
+        <Route
+          path="/leaderboard"
+          element={
+            <ProtectedRoute>
+              <LeaderboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/america-leaderboard"
+          element={
+            <ProtectedRoute>
+              <AmericaLeaderboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/emea-leaderboard"
+          element={
+            <ProtectedRoute>
+              <EMEALeaderboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/greater-china-leaderboard"
+          element={
+            <ProtectedRoute>
+              <GreaterChinaLeaderboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile/:name"
+          element={
+            <ProtectedRoute>
+              <ProfilePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/resources"
+          element={
+            <ProtectedRoute>
+              <ChangeResourcesHub />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/rewards"
+          element={
+            <ProtectedRoute>
+              <RewardsPage />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
     </Suspense>
   );

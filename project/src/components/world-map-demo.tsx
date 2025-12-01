@@ -1,14 +1,48 @@
-import { useMemo, memo } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import WorldMap from "@/components/ui/world-map";
 import { motion } from "motion/react";
 import NavbarDemo from "./navbar-demo";
+import { LoginModal } from './login-modal';
+import { useAuth } from '@/contexts/auth-context';
 
 function WorldMapDemo() {
   const navigate = useNavigate();
+  const { isAuthenticated, login } = useAuth();
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [pendingNavigation, setPendingNavigation] = useState<string | null>(null);
 
   // Memoize the text characters to prevent re-splitting on every render
   const titleChars = useMemo(() => "TetraPak Champions".split(""), []);
+
+  const requireAuth = (path: string) => {
+    if (!isAuthenticated) {
+      setPendingNavigation(path);
+      setIsLoginModalOpen(true);
+      return false;
+    }
+    return true;
+  };
+
+  const handleNavigation = (path: string) => {
+    if (requireAuth(path)) {
+      navigate(path);
+    }
+  };
+
+  const handleLoginSuccess = (email: string) => {
+    login(email);
+    setIsLoginModalOpen(false);
+    if (pendingNavigation) {
+      navigate(pendingNavigation);
+      setPendingNavigation(null);
+    }
+  };
+
+  const handleCloseModal = () => {
+    setIsLoginModalOpen(false);
+    setPendingNavigation(null);
+  };
 
   return (
     <div className="w-full" style={{ backgroundColor: '#FFFFFF' }}>
@@ -28,7 +62,7 @@ function WorldMapDemo() {
             </motion.span>
           ))}
         </p>
-        <p className="text-base md:text-xl lg:text-2xl max-w-3xl mx-auto pt-6 pb-4" style={{ color: '#D35B36' }}>
+        <p className="text-lg md:text-2xl lg:text-3xl font-bold max-w-3xl mx-auto pt-6 pb-4" style={{ color: '#D35B36' }}>
           connecting change across the globe
         </p>
       </div>
@@ -36,43 +70,41 @@ function WorldMapDemo() {
         <WorldMap
         onDotClick={(dotData) => {
           // Check which region the dot belongs to
-          if (dotData) {
-            const lat = dotData.lat;
-            const lng = dotData.lng;
-            
-            // America region dots
-            // Los Angeles, California (North America): lat: 34.0522, lng: -118.2437
-            // Brasília, Brazil (South America): lat: -15.7942, lng: -47.8822
-            const isAmerica = (
-              (Math.abs(lat - 34.0522) < 1 && Math.abs(lng - (-118.2437)) < 1) || // Los Angeles
-              (Math.abs(lat - (-15.7942)) < 1 && Math.abs(lng - (-47.8822)) < 1) // Brasília
+          const lat = dotData?.lat;
+          const lng = dotData?.lng;
+
+          const isAmerica =
+            lat !== undefined &&
+            lng !== undefined &&
+            (
+              // Los Angeles
+              (Math.abs(lat - 34.0522) < 1 && Math.abs(lng - -118.2437) < 1) ||
+              // Brasília
+              (Math.abs(lat - -15.7942) < 1 && Math.abs(lng - -47.8822) < 1) ||
+              // Anchorage
+              (Math.abs(lat - 61.2181) < 1 && Math.abs(lng - -149.9003) < 1)
             );
-            
-            // EMEA region dots
-            // Nairobi, Kenya (Africa): lat: -1.2921, lng: 36.8219
-            // Central Europe (Germany area): lat: 51.1657, lng: 10.4515
-            const isEMEA = (
-              (Math.abs(lat - (-1.2921)) < 1 && Math.abs(lng - 36.8219) < 1) || // Nairobi, Africa
-              (Math.abs(lat - 51.1657) < 2 && Math.abs(lng - 10.4515) < 2) // Central Europe (Germany area)
-            );
-            
-            // Greater China region dot (easternmost)
-            // Vladivostok, Russia: lat: 43.1332, lng: 131.9113
-            const isGreaterChina = (
-              Math.abs(lat - 43.1332) < 1 && Math.abs(lng - 131.9113) < 1 // Vladivostok, Russia (easternmost)
-            );
-            
-            if (isAmerica) {
-              navigate('/america-leaderboard');
-            } else if (isEMEA) {
-              navigate('/emea-leaderboard');
-            } else if (isGreaterChina) {
-              navigate('/greater-china-leaderboard');
-            } else {
-              navigate('/leaderboard');
-            }
+
+          const isEMEA =
+            lat !== undefined &&
+            lng !== undefined &&
+            ((Math.abs(lat - -1.2921) < 1 && Math.abs(lng - 36.8219) < 1) ||
+              (Math.abs(lat - 51.1657) < 2 && Math.abs(lng - 10.4515) < 2));
+
+          const isGreaterChina =
+            lat !== undefined &&
+            lng !== undefined &&
+            Math.abs(lat - 43.1332) < 1 &&
+            Math.abs(lng - 131.9113) < 1;
+
+          if (isAmerica) {
+            handleNavigation('/america-leaderboard');
+          } else if (isEMEA) {
+            handleNavigation('/emea-leaderboard');
+          } else if (isGreaterChina) {
+            handleNavigation('/greater-china-leaderboard');
           } else {
-            navigate('/leaderboard');
+            handleNavigation('/leaderboard');
           }
         }}
         dots={[
@@ -82,7 +114,7 @@ function WorldMapDemo() {
               lng: -149.9003,
               label: "Anchorage, Alaska",
               url: "#",
-              clickable: false,
+              clickable: true,
             },
             end: {
               lat: 34.0522,
@@ -93,7 +125,7 @@ function WorldMapDemo() {
             },
           },
           {
-            start: { lat: 61.2181, lng: -149.9003, label: "Anchorage, Alaska", url: "#", clickable: false },
+            start: { lat: 61.2181, lng: -149.9003, label: "Anchorage, Alaska", url: "#", clickable: true },
             end: { lat: -15.7942, lng: -47.8822, label: "Brasília, Brazil", url: "#", clickable: true },
           },
           {
@@ -115,6 +147,11 @@ function WorldMapDemo() {
         ]}
         />
       </div>
+      <LoginModal
+        isOpen={isLoginModalOpen}
+        onClose={handleCloseModal}
+        onLoginSuccess={handleLoginSuccess}
+      />
     </div>
   );
 }

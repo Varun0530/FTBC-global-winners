@@ -26,6 +26,7 @@ interface NavItemsProps {
     link: string;
     onClick?: () => void;
     isActive?: boolean;
+    requiresAuth?: boolean;
   }[];
   className?: string;
   onItemClick?: () => void;
@@ -92,7 +93,6 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
         boxShadow: visible
           ? "0 0 24px rgba(0, 255, 255, 0.1), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 255, 255, 0.2), 0 0 4px rgba(0, 255, 255, 0.08), 0 16px 68px rgba(0, 0, 0, 0.3)"
           : "none",
-        width: visible ? "40%" : "100%",
         y: visible ? 20 : 0,
       }}
       transition={{
@@ -101,7 +101,7 @@ export const NavBody = ({ children, className, visible }: NavBodyProps) => {
         damping: 50,
       }}
       style={{
-        minWidth: "800px",
+        minWidth: "0",
       }}
       className={cn(
         "relative z-[60] mx-auto hidden w-full max-w-7xl flex-row items-center justify-between self-start rounded-full bg-transparent px-6 py-3 lg:flex dark:bg-transparent",
@@ -259,13 +259,13 @@ export const NavbarLogo = ({ onClick }: { onClick?: () => void }) => {
         if (onClick) onClick();
       }}
       className="relative z-20 mr-4 flex items-center px-2 py-1 cursor-pointer flex-shrink-0"
-      style={{ minWidth: '120px' }}
+      style={{ minWidth: '140px' }}
     >
-      <img 
-        src={tetrapakLogo} 
-        alt="Tetra Pak" 
-        className="h-10 w-auto"
-        style={{ maxHeight: '56px' }}
+      <img
+        src={tetrapakLogo}
+        alt="Tetra Pak"
+        className="h-16 w-auto"
+        style={{ maxHeight: '80px' }}
       />
     </a>
   );
