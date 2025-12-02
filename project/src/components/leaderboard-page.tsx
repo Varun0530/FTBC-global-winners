@@ -196,39 +196,25 @@ export default function LeaderboardPage() {
           font-weight: 500;
         }
 
-        /* Adoption rate column */
+        /* Points earned column */
         .adoption-cell {
-          min-width: 200px;
+          min-width: 140px;
         }
 
         .adoption-block {
-          display: flex;
+          display: inline-flex;
           align-items: center;
-          gap: 0.75rem;
+          gap: 0.5rem;
         }
 
         .adoption-percent {
           font-weight: 700;
           font-size: 0.9375rem;
           color: #2056AE;
-          min-width: 50px;
         }
 
-        .progress-bar-container {
-          flex: 1;
-          height: 8px;
-          background: rgba(32, 86, 174, 0.15);
-          border-radius: 999px;
-          overflow: hidden;
-          max-width: 200px;
-        }
-
-        .progress-bar-fill {
-          height: 100%;
-          background: linear-gradient(90deg, #2056AE, #69CFF6);
-          border-radius: 999px;
-          transition: width 0.3s ease;
-          box-shadow: 0 0 12px rgba(105, 207, 246, 0.35);
+        .coin-icon {
+          font-size: 1rem;
         }
 
         /* Business unit column */
@@ -351,7 +337,7 @@ export default function LeaderboardPage() {
                   <th>#</th>
                   <th>Participant name</th>
                   <th className="location-cell">Location</th>
-                  <th>Adoption rate</th>
+                  <th>Points earned</th>
                   <th className="business-unit-cell">Business unit</th>
                   <th className="view-cell">View</th>
                 </tr>
@@ -373,15 +359,9 @@ export default function LeaderboardPage() {
                     </td>
                     <td className="location-cell">{entry.country}</td>
                     <td className="adoption-cell">
-                      <div className="adoption-block">
-                        <span className="adoption-percent">{entry.adoptionRate}%</span>
-                        <div className="progress-bar-container" role="progressbar" aria-valuenow={entry.adoptionRate} aria-valuemin={0} aria-valuemax={100}>
-                          <div 
-                            className="progress-bar-fill" 
-                            style={{ width: `${entry.adoptionRate}%` }}
-                            aria-label={`${entry.adoptionRate}% adoption rate`}
-                          />
-                        </div>
+                      <div className="adoption-block" aria-label={`${entry.adoptionRate * 5} coins earned`}>
+                        <span className="coin-icon" role="img" aria-hidden="true">🪙</span>
+                        <span className="adoption-percent">{entry.adoptionRate * 5} coins</span>
                       </div>
                     </td>
                     <td className="business-unit-cell">{entry.businessUnit}</td>

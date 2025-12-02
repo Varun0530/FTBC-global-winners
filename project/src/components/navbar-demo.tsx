@@ -11,26 +11,17 @@ import {
 } from "@/components/ui/resizable-navbar";
 import { useEffect, useState, useTransition } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
-import { LoginModal } from "./login-modal";
-import { useAuth } from "@/contexts/auth-context";
 import { NavbarCoinCounter } from "./navbar-coin-counter";
 
 interface NavbarDemoProps {
-  showAuthButtons?: boolean;
   showCoinCounter?: boolean;
 }
 
-export default function NavbarDemo({
-  showAuthButtons = false,
-  showCoinCounter = false,
-}: NavbarDemoProps) {
+export default function NavbarDemo({ showCoinCounter = false }: NavbarDemoProps) {
   const navigate = useNavigate();
   const location = useLocation();
   const isRewardsPage = location.pathname.startsWith('/rewards');
   const [, startTransition] = useTransition();
-  const { isAuthenticated, login, logout } = useAuth();
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [pendingNavigation, setPendingNavigation] = useState<string | null>(null);
   const [isDesktop, setIsDesktop] = useState(() => {
     if (!showCoinCounter || typeof window === 'undefined') {
       return true;
@@ -69,33 +60,8 @@ export default function NavbarDemo({
     });
   };
 
-  const handleProtectedNavigation = (path: string, requiresAuth: boolean) => {
-    if (!requiresAuth) {
-      smoothNavigate(path);
-      return;
-    }
-
-    if (isAuthenticated) {
-      smoothNavigate(path);
-      return;
-    }
-
-    setPendingNavigation(path);
-    setIsLoginModalOpen(true);
-  };
-
-  const handleLoginSuccess = (email: string) => {
-    login(email);
-    setIsLoginModalOpen(false);
-    if (pendingNavigation) {
-      smoothNavigate(pendingNavigation);
-      setPendingNavigation(null);
-    }
-  };
-
-  const handleCloseModal = () => {
-    setIsLoginModalOpen(false);
-    setPendingNavigation(null);
+  const handleProtectedNavigation = (path: string, _requiresAuth: boolean) => {
+    smoothNavigate(path);
   };
 
   const navItems = [
@@ -146,33 +112,9 @@ export default function NavbarDemo({
           />
           <div className="flex items-center gap-4">
             {isDesktop && showCoinCounter && <NavbarCoinCounter />}
-            {showAuthButtons && (
-              <>
-                {isAuthenticated ? (
-                  <NavbarButton
-                    variant="secondary"
-                    style={{ color: '#2056AE' }}
-                    onClick={() => {
-                      logout();
-                      smoothNavigate('/');
-                    }}
-                  >
-                    Logout
-                  </NavbarButton>
-                ) : (
-                  <NavbarButton
-                    variant="secondary"
-                    style={{ color: '#2056AE' }}
-                    onClick={() => setIsLoginModalOpen(true)}
-                  >
-                    Login
-                  </NavbarButton>
-                )}
-                <NavbarButton variant="primary" onClick={() => smoothNavigate('/get-started')}>
-                  Get Started
-                </NavbarButton>
-              </>
-            )}
+            <NavbarButton variant="primary" onClick={() => smoothNavigate('/get-started')}>
+              Get Started
+            </NavbarButton>
           </div>
         </NavBody>
 
@@ -214,54 +156,21 @@ export default function NavbarDemo({
                 )}
               </a>
             ))}
-            {showAuthButtons && (
-              <div className="flex w-full flex-col gap-4">
-                {isAuthenticated ? (
-                  <NavbarButton
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      logout();
-                      smoothNavigate('/');
-                    }}
-                    variant="secondary"
-                    className="w-full"
-                    style={{ color: '#2056AE' }}
-                  >
-                    Logout
-                  </NavbarButton>
-                ) : (
-                  <NavbarButton
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      setIsLoginModalOpen(true);
-                    }}
-                    variant="secondary"
-                    className="w-full"
-                    style={{ color: '#2056AE' }}
-                  >
-                    Login
-                  </NavbarButton>
-                )}
-                <NavbarButton
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    navigate('/get-started');
-                  }}
-                  variant="primary"
-                  className="w-full"
-                >
-                  Get Started
-                </NavbarButton>
-              </div>
-            )}
+            <div className="flex w-full flex-col gap-4">
+              <NavbarButton
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  navigate('/get-started');
+                }}
+                variant="primary"
+                className="w-full"
+              >
+                Get Started
+              </NavbarButton>
+            </div>
           </MobileNavMenu>
         </MobileNav>
       </Navbar>
-      <LoginModal
-        isOpen={isLoginModalOpen}
-        onClose={handleCloseModal}
-        onLoginSuccess={handleLoginSuccess}
-      />
     </div>
   );
 }

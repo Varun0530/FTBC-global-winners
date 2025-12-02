@@ -1,54 +1,24 @@
-import { memo, useMemo, useState } from 'react';
+import { memo, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import WorldMap from "@/components/ui/world-map";
 import { motion } from "motion/react";
 import NavbarDemo from "./navbar-demo";
-import { LoginModal } from './login-modal';
-import { useAuth } from '@/contexts/auth-context';
 
 function WorldMapDemo() {
   const navigate = useNavigate();
-  const { isAuthenticated, login } = useAuth();
-  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [pendingNavigation, setPendingNavigation] = useState<string | null>(null);
 
   // Memoize the text characters to prevent re-splitting on every render
-  const titleChars = useMemo(() => "TetraPak Champions".split(""), []);
-
-  const requireAuth = (path: string) => {
-    if (!isAuthenticated) {
-      setPendingNavigation(path);
-      setIsLoginModalOpen(true);
-      return false;
-    }
-    return true;
-  };
+  const titleChars = useMemo(() => "TetraPak Change Champions".split(""), []);
 
   const handleNavigation = (path: string) => {
-    if (requireAuth(path)) {
-      navigate(path);
-    }
-  };
-
-  const handleLoginSuccess = (email: string) => {
-    login(email);
-    setIsLoginModalOpen(false);
-    if (pendingNavigation) {
-      navigate(pendingNavigation);
-      setPendingNavigation(null);
-    }
-  };
-
-  const handleCloseModal = () => {
-    setIsLoginModalOpen(false);
-    setPendingNavigation(null);
+    navigate(path);
   };
 
   return (
     <div className="w-full" style={{ backgroundColor: '#FFFFFF' }}>
-      <NavbarDemo showAuthButtons={true} />
+      <NavbarDemo />
       <div className="max-w-7xl mx-auto text-center pt-20 pb-12">
-        <p className="font-bold text-3xl md:text-6xl lg:text-7xl" style={{ color: '#2056AE' }}>
+        <p className="font-bold text-2xl md:text-5xl lg:text-6xl" style={{ color: '#2056AE' }}>
           {titleChars.map((char, idx) => (
             <motion.span
               key={idx}
@@ -62,8 +32,11 @@ function WorldMapDemo() {
             </motion.span>
           ))}
         </p>
-        <p className="text-lg md:text-2xl lg:text-3xl font-bold max-w-3xl mx-auto pt-6 pb-4" style={{ color: '#D35B36' }}>
+        <p className="text-lg md:text-2xl lg:text-3xl font-bold max-w-3xl mx-auto pt-6 pb-2" style={{ color: '#D35B36' }}>
           connecting change across the globe
+        </p>
+        <p className="text-sm md:text-base lg:text-lg max-w-3xl mx-auto pb-4" style={{ color: '#60759F' }}>
+          click on the dots to view the regional leaderboard
         </p>
       </div>
       <div className="max-w-7xl mx-auto pb-20 -mt-8">
@@ -88,8 +61,14 @@ function WorldMapDemo() {
           const isEMEA =
             lat !== undefined &&
             lng !== undefined &&
-            ((Math.abs(lat - -1.2921) < 1 && Math.abs(lng - 36.8219) < 1) ||
-              (Math.abs(lat - 51.1657) < 2 && Math.abs(lng - 10.4515) < 2));
+            (
+              // Nairobi
+              (Math.abs(lat - -1.2921) < 1 && Math.abs(lng - 36.8219) < 1) ||
+              // Central Europe (Germany)
+              (Math.abs(lat - 51.1657) < 2 && Math.abs(lng - 10.4515) < 2) ||
+              // Lisbon
+              (Math.abs(lat - 38.7223) < 2 && Math.abs(lng - -9.1393) < 2)
+            );
 
           const isGreaterChina =
             lat !== undefined &&
@@ -130,7 +109,7 @@ function WorldMapDemo() {
           },
           {
             start: { lat: -15.7942, lng: -47.8822, label: "Brasília, Brazil", url: "#", clickable: true },
-            end: { lat: 38.7223, lng: -9.1393, label: "Lisbon, Portugal", url: "#", clickable: false },
+            end: { lat: 38.7223, lng: -9.1393, label: "Lisbon, Portugal", url: "#", clickable: true },
           },
           {
             start: { lat: 51.1657, lng: 10.4515, label: "Central Europe", url: "#", clickable: true },
@@ -147,11 +126,6 @@ function WorldMapDemo() {
         ]}
         />
       </div>
-      <LoginModal
-        isOpen={isLoginModalOpen}
-        onClose={handleCloseModal}
-        onLoginSuccess={handleLoginSuccess}
-      />
     </div>
   );
 }

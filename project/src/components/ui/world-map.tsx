@@ -1,8 +1,27 @@
-import { useRef, useState, useEffect, useMemo, memo, useCallback } from "react";
+import { useRef, useState, useEffect, memo, useCallback } from "react";
 import type { MouseEvent } from "react";
 import { motion } from "motion/react";
-import DottedMap from "dotted-map";
 import { useTheme } from "next-themes";
+
+import DottedMap from "dotted-map";
+
+// Pre-generate dotted map SVGs for light and dark themes to avoid
+// expensive recomputation every time the landing page remounts.
+const dottedMapInstance = new DottedMap({ height: 100, grid: "diagonal" });
+
+const LIGHT_MAP_SVG = dottedMapInstance.getSVG({
+  radius: 0.22,
+  color: "#1a1a1a40",
+  shape: "circle",
+  backgroundColor: "#FFFFFF",
+});
+
+const DARK_MAP_SVG = dottedMapInstance.getSVG({
+  radius: 0.22,
+  color: "#1a1a1a80",
+  shape: "circle",
+  backgroundColor: "#FFFFFF",
+});
 
 interface MapProps {
   dots?: Array<{
@@ -22,17 +41,6 @@ function WorldMap({
   const [hoveredDot, setHoveredDot] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
   const { theme } = useTheme();
-
-  // Memoize DottedMap instance and SVG generation
-  const svgMap = useMemo(() => {
-    const mapInstance = new DottedMap({ height: 100, grid: "diagonal" });
-    return mapInstance.getSVG({
-      radius: 0.22,
-      color: theme === "dark" ? "#1a1a1a80" : "#1a1a1a40",
-      shape: "circle",
-      backgroundColor: theme === "dark" ? "#FFFFFF" : "#FFFFFF",
-    });
-  }, [theme]);
 
   useEffect(() => {
     // Reduced delay for faster animation start
@@ -80,7 +88,7 @@ function WorldMap({
   return (
     <div className="w-full aspect-[2/1] rounded-lg relative font-sans" style={{ backgroundColor: '#FFFFFF', minHeight: '600px' }}>
       <img
-        src={`data:image/svg+xml;utf8,${encodeURIComponent(svgMap)}`}
+        src={`data:image/svg+xml;utf8,${encodeURIComponent(theme === "dark" ? DARK_MAP_SVG : LIGHT_MAP_SVG)}`}
         className="h-full w-full [mask-image:linear-gradient(to_bottom,transparent,white_10%,white_90%,transparent)] pointer-events-none select-none"
         alt="world map"
         height="495"
