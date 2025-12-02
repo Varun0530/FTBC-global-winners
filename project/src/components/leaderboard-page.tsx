@@ -11,6 +11,21 @@ interface LeaderboardEntry {
   businessUnit: string;
 }
 
+// Helper function to assign production locations based on participant name
+const getProductionLocation = (name: string): string => {
+  const nameLower = name.toLowerCase();
+  // Assign locations based on name patterns
+  if (nameLower.includes('shaurya') || nameLower.includes('rahul') || nameLower.includes('sonal') || nameLower.includes('arjun') || nameLower.includes('zainab')) {
+    return 'Jurong';
+  } else if (nameLower.includes('nguyen') || nameLower.includes('siti') || nameLower.includes('liew')) {
+    return 'Taipei';
+  } else if (nameLower.includes('kenji') || nameLower.includes('eun-ji')) {
+    return 'Gotemba';
+  }
+  // Default fallback
+  return 'Jurong';
+};
+
 const leaderboardData: LeaderboardEntry[] = [
   { rank: 1, initials: "SH", name: "Shaurya", country: "India", adoptionRate: 98, businessUnit: "Operations" },
   { rank: 2, initials: "NM", name: "Nguyen Minh", country: "Vietnam", adoptionRate: 96, businessUnit: "Supply Chain" },
@@ -19,10 +34,21 @@ const leaderboardData: LeaderboardEntry[] = [
   { rank: 5, initials: "KW", name: "Kenji Watanabe", country: "Japan", adoptionRate: 93, businessUnit: "R&D" },
   { rank: 6, initials: "LJ", name: "Liew Jia", country: "Malaysia", adoptionRate: 92, businessUnit: "Logistics" },
   { rank: 7, initials: "SP", name: "Sonal Patel", country: "India", adoptionRate: 91, businessUnit: "Sales" },
-  { rank: 8, initials: "ZA", name: "Zainab Ali", country: "Singapore", adoptionRate: 90, businessUnit: "Customer Success" },
-  { rank: 9, initials: "EP", name: "Eun-Ji Park", country: "South Korea", adoptionRate: 89, businessUnit: "Digital" },
+  { rank: 8, initials: "ZA", name: "Zainab Ali", country: "Vietnam", adoptionRate: 90, businessUnit: "Customer Success" },
+  { rank: 9, initials: "EP", name: "Eun-Ji Park", country: "Japan", adoptionRate: 89, businessUnit: "Digital" },
   { rank: 10, initials: "AR", name: "Arjun Rao", country: "India", adoptionRate: 88, businessUnit: "Procurement" },
-];
+].map(entry => {
+  // If business unit is production-related, update location
+  // Exception: Shaurya keeps India as location
+  const productionUnits = ['Manufacturing', 'Production', 'Operations'];
+  if (productionUnits.includes(entry.businessUnit) && entry.name !== 'Shaurya') {
+    return {
+      ...entry,
+      country: getProductionLocation(entry.name)
+    };
+  }
+  return entry;
+});
 
 
 export default function LeaderboardPage() {

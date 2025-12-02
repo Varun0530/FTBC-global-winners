@@ -20,8 +20,8 @@ const allParticipants: ParticipantData[] = [
   { name: "Kenji Watanabe", country: "Japan", businessUnit: "R&D", adoptionRate: 93, region: "APAC" },
   { name: "Liew Jia", country: "Malaysia", businessUnit: "Logistics", adoptionRate: 92, region: "APAC" },
   { name: "Sonal Patel", country: "India", businessUnit: "Sales", adoptionRate: 91, region: "APAC" },
-  { name: "Zainab Ali", country: "Singapore", businessUnit: "Customer Success", adoptionRate: 90, region: "APAC" },
-  { name: "Eun-Ji Park", country: "South Korea", businessUnit: "Digital", adoptionRate: 89, region: "APAC" },
+  { name: "Zainab Ali", country: "Vietnam", businessUnit: "Customer Success", adoptionRate: 90, region: "APAC" },
+  { name: "Eun-Ji Park", country: "Japan", businessUnit: "Digital", adoptionRate: 89, region: "APAC" },
   { name: "Arjun Rao", country: "India", businessUnit: "Procurement", adoptionRate: 88, region: "APAC" },
   
   // America Region
@@ -40,13 +40,13 @@ const allParticipants: ParticipantData[] = [
   { name: "Hans Schmidt", country: "Germany", businessUnit: "Operations", adoptionRate: 98, region: "EMEA" },
   { name: "Sophie Martin", country: "France", businessUnit: "Supply Chain", adoptionRate: 96, region: "EMEA" },
   { name: "James Brown", country: "United Kingdom", businessUnit: "Quality", adoptionRate: 95, region: "EMEA" },
-  { name: "Ahmed Mohammed", country: "UAE", businessUnit: "Manufacturing", adoptionRate: 94, region: "EMEA" },
+  { name: "Ahmed Mohammed", country: "Saudi Arabia", businessUnit: "Manufacturing", adoptionRate: 94, region: "EMEA" },
   { name: "Luca Moretti", country: "Italy", businessUnit: "R&D", adoptionRate: 93, region: "EMEA" },
   { name: "Emma Karlsson", country: "Sweden", businessUnit: "Logistics", adoptionRate: 92, region: "EMEA" },
   { name: "Pieter van der Berg", country: "Netherlands", businessUnit: "Sales", adoptionRate: 91, region: "EMEA" },
   { name: "Omar Al-Rashid", country: "Saudi Arabia", businessUnit: "Customer Success", adoptionRate: 90, region: "EMEA" },
   { name: "Nkem Okonkwo", country: "Nigeria", businessUnit: "Digital", adoptionRate: 89, region: "EMEA" },
-  { name: "Yusuf Kaya", country: "Turkey", businessUnit: "Procurement", adoptionRate: 88, region: "EMEA" },
+  { name: "Yusuf Kaya", country: "Sweden", businessUnit: "Procurement", adoptionRate: 88, region: "EMEA" },
   
   // Greater China Region
   { name: "Wang Li", country: "China", businessUnit: "Operations", adoptionRate: 98, region: "Greater China" },
@@ -72,25 +72,25 @@ const regionInfo: Record<string, {
     regionName: 'APAC Region',
     languages: 'English, Hindi, Mandarin, Japanese, Korean, Bahasa',
     about: 'Leading digital transformation initiatives across Asia-Pacific with extensive experience in cross-cultural change management. Passionate about regional adoption, data-driven decisions and human-centred transformation.',
-    timezone: 'Mon — Fri, 09:00 — 17:00 (SGT)'
+    timezone: 'Mon — Fri, 9:00 AM — 5:00 PM (IST)'
   },
   'America': {
     regionName: 'America Region',
     languages: 'English, Spanish, Portuguese, French',
     about: 'Driving digital transformation across North and South America with deep expertise in organizational change. Committed to adoption excellence, data-driven strategies and people-first transformation approaches.',
-    timezone: 'Mon — Fri, 09:00 — 17:00 (EST)'
+    timezone: 'Mon — Fri, 9:00 AM — 5:00 PM (EST)'
   },
   'EMEA': {
     regionName: 'EMEA Region',
     languages: 'English, German, French, Arabic, Swedish, Dutch, Italian',
     about: 'Leading digital transformation initiatives across Europe, Middle East and Africa with 8+ years of experience in organizational change. Passionate about adoption, data-driven decisions and human-centred change.',
-    timezone: 'Mon — Fri, 09:00 — 16:30 (CET)'
+    timezone: 'Mon — Fri, 9:00 AM — 4:30 PM (CET)'
   },
   'Greater China': {
     regionName: 'Greater China Region',
     languages: 'Mandarin, Cantonese, English',
     about: 'Spearheading digital transformation across Greater China with extensive experience in regional change management. Focused on adoption excellence, data-driven innovation and culturally-aware transformation strategies.',
-    timezone: 'Mon — Fri, 09:00 — 18:00 (CST)'
+    timezone: 'Mon — Fri, 9:00 AM — 6:00 PM (CST)'
   }
 };
 
